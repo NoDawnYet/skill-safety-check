@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "fiveling-lab",
+  "owner": {
+    "name": "Fiveling Lab"
+  },
+  "description": "Agent skills from Fiveling Lab.",
+  "plugins": [
+    {
+      "name": "skill-safety-check",
+      "source": "./",
+      "description": "Check a third-party agent skill, plugin or MCP tool before installing it, and get a clear verdict.",
+      "license": "MIT",
+      "keywords": ["security", "skills", "plugins", "mcp", "supply-chain", "privacy", "review"]
+    }
+  ]
+}

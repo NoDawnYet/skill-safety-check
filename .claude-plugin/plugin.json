@@ -1,0 +1,11 @@
+{
+  "name": "skill-safety-check",
+  "description": "Check a third-party agent skill, plugin or MCP tool before installing it: hooks, MCP servers, telemetry, prompt capture, login copying, install-by-URL, prompt injection and paid promotion, with a clear verdict.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Fiveling Lab"
+  },
+  "license": "MIT",
+  "keywords": ["security", "skills", "plugins", "mcp", "supply-chain", "privacy", "review"],
+  "skills": ["./"]
+}
