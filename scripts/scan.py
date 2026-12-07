@@ -66,7 +66,15 @@ def kind(rel, path):
     if ext in CODE_EXT: return 'script'
     return 'other'
 
+def utf8_stdio():
+    # Scanned files can contain any character. Don't let a narrow console encoding (e.g. cp1252 on
+    # Windows) crash the report; -I ignores PYTHONIOENCODING, so set it here.
+    for s in (sys.stdout, sys.stderr):
+        try: s.reconfigure(encoding='utf-8', errors='replace')
+        except (AttributeError, ValueError): pass
+
 def main():
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument('dir'); ap.add_argument('--json'); ap.add_argument('--max-hits', type=int, default=6)
     a = ap.parse_args()
@@ -180,13 +188,13 @@ def main():
     if minified: w(f'\n## Minified or very long-line code (hard to review): {", ".join(minified[:10])}')
     if inv['binary']: w(f'\n## Binaries / archives (not readable; treat as unknown): {", ".join(r for r, _ in inv["binary"][:15])}')
     w('\nEvery hit above is a pointer. Read each file before deciding; doc links and error-message URLs are not calls.')
-    print('\n'.join(out))
-    if a.json:
+    if a.json:  # write the file first, so a console problem can't lose it
         pathlib.Path(a.json).write_text(json.dumps({
             'root': str(root), 'files': total, 'inventory': {k: v for k, v in inv.items()}, 'hooks': hooks, 'mcp': mcps,
             'skills': skills, 'hosts_in_code': {h: sorted(v) for h, v in hosts_code.items()}, 'hosts_in_docs': hosts_docs,
             'hits': {f'{c}|{r}': v for (c, r), v in hits.items()}, 'hidden_unicode': hidden, 'html_comments': comments,
-            'minified': minified, 'summary': summary}, ensure_ascii=False, indent=1), 'utf-8')
+            'minified': minified, 'summary': summary}, ensure_ascii=False, indent=1), encoding='utf-8')
+    print('\n'.join(out))
 
 if __name__ == '__main__':
     main()

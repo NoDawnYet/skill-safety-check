@@ -4,7 +4,7 @@ description: Check a third-party agent skill, plugin, MCP server or "install thi
 license: MIT
 metadata:
   author: Fiveling Lab
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Skill safety check

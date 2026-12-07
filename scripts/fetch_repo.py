@@ -34,7 +34,14 @@ def resolve(repo, ref):
     d = json.loads(http(f'https://api.github.com/repos/{repo}/commits/{ref}'))
     return d['sha']
 
+def utf8_stdio():
+    # Paths in a repo can contain any character; don't crash on a narrow console encoding (e.g. cp1252).
+    for s in (sys.stdout, sys.stderr):
+        try: s.reconfigure(encoding='utf-8', errors='replace')
+        except (AttributeError, ValueError): pass
+
 def main():
+    utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument('repo', help='OWNER/REPO')
     ap.add_argument('dest')
